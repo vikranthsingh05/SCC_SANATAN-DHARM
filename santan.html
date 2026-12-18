@@ -1,0 +1,1187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanatan Dharma | The Eternal Way</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --gold:#d9a441;
+ --saffron:#e87519;
+ --dark:#100b08;
+ --cream:#f7edda;
+ --maroon:#681b19;
+ --muted:#bca98b;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body {
+ background:var(--dark);
+ color:var(--cream);
+ font-family:'Playfair Display',serif;
+ overflow-x:hidden;
+ transition:background .5s,color .5s;
+}
+
+body.light {
+ background:#f8efdf;
+ color:#321b10;
+}
+
+body.light .glass,
+body.light .navbar {
+ background:rgba(255,247,230,.92);
+ color:#321b10;
+}
+
+body.light .card {
+ background:#fff6e7;
+ color:#321b10;
+}
+
+body.light .muted {color:#745b43}
+
+h1,h2,h3,.brand {
+ font-family:'Cinzel',serif;
+}
+
+.gold {color:var(--gold)}
+.saffron {color:var(--saffron)}
+.muted {color:var(--muted)}
+
+.navbar {
+ position:fixed;
+ top:0;
+ width:100%;
+ z-index:100;
+ background:rgba(16,11,8,.85);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid rgba(217,164,65,.2);
+}
+
+.nav-link {
+ color:#e9d9b7;
+ transition:.3s;
+ font-size:12px;
+ letter-spacing:1px;
+}
+
+.nav-link:hover {color:var(--gold)}
+
+.hero {
+ min-height:100vh;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ background:
+ linear-gradient(rgba(12,7,5,.52),rgba(12,7,5,.94)),
+ url('https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=2000&q=85')
+ center/cover;
+ overflow:hidden;
+}
+
+.hero::after {
+ content:"";
+ position:absolute;
+ inset:0;
+ background:radial-gradient(circle,transparent 20%,rgba(0,0,0,.6));
+ pointer-events:none;
+}
+
+.hero-content {position:relative;z-index:2;padding:30px}
+
+.om {
+ font-size:100px;
+ color:#ffd778;
+ text-shadow:0 0 30px #ff9d22,0 0 70px #ff7100;
+ animation:glow 3s infinite alternate;
+}
+
+@keyframes glow {
+ from {text-shadow:0 0 15px #ffae31}
+ to {text-shadow:0 0 45px #ff9d22,0 0 90px #ff6100}
+}
+
+.particle {
+ position:fixed;
+ bottom:-20px;
+ width:4px;
+ height:4px;
+ background:#ffca63;
+ border-radius:50%;
+ pointer-events:none;
+ animation:floatUp linear infinite;
+ z-index:1;
+}
+
+@keyframes floatUp {
+ to {transform:translateY(-110vh) translateX(40px);opacity:0}
+}
+
+.section {
+ padding:110px 7%;
+ position:relative;
+}
+
+.section-heading {
+ text-align:center;
+ margin-bottom:55px;
+}
+
+.section-heading h2 {
+ font-size:clamp(28px,4vw,48px);
+ color:var(--gold);
+ margin-bottom:15px;
+}
+
+.section-heading p {color:var(--muted)}
+
+.card {
+ background:linear-gradient(145deg,#241710,#130d09);
+ border:1px solid rgba(217,164,65,.2);
+ border-radius:15px;
+ overflow:hidden;
+ transition:.4s;
+}
+
+.card:hover {
+ transform:translateY(-8px);
+ border-color:var(--gold);
+ box-shadow:0 15px 45px rgba(217,164,65,.13);
+}
+
+.card-content {padding:22px}
+
+.card-art {
+ height:190px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:75px;
+ background:radial-gradient(circle,#69411e,#1a100a 75%);
+}
+
+.btn {
+ display:inline-block;
+ padding:13px 27px;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ background:transparent;
+ cursor:pointer;
+ transition:.3s;
+ border-radius:3px;
+ font-family:'Cinzel',serif;
+ font-size:12px;
+ letter-spacing:1px;
+}
+
+.btn:hover {
+ background:var(--gold);
+ color:#160d07;
+ box-shadow:0 0 25px rgba(217,164,65,.4);
+}
+
+.btn-fill {
+ background:linear-gradient(120deg,#d88c22,#ffcf70);
+ color:#170e07;
+ border:0;
+}
+
+.grid-auto {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:25px;
+}
+
+.glass {
+ background:rgba(255,255,255,.045);
+ border:1px solid rgba(217,164,65,.2);
+ backdrop-filter:blur(12px);
+ border-radius:15px;
+ padding:25px;
+}
+
+.theme-bar {
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+ margin-top:25px;
+}
+
+.theme-btn {
+ padding:9px 17px;
+ border:1px solid #8d642e;
+ border-radius:30px;
+ color:var(--gold);
+ font-size:12px;
+ cursor:pointer;
+ background:transparent;
+}
+
+.theme-btn:hover {background:#8d642e;color:white}
+
+.stat {
+ color:var(--gold);
+ font-size:25px;
+ font-family:'Cinzel';
+}
+
+input,select {
+ background:#20150e;
+ color:#f6e4c1;
+ border:1px solid #8d642e;
+ padding:12px;
+ border-radius:5px;
+ width:100%;
+ outline:none;
+}
+
+body.light input,body.light select {
+ background:white;color:#321b10;
+}
+
+.tab {
+ display:none;
+}
+
+.tab.active {display:block}
+
+.detail-modal {
+ position:fixed;
+ inset:0;
+ z-index:200;
+ background:rgba(0,0,0,.88);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.modal-content {
+ background:#21150d;
+ border:1px solid var(--gold);
+ max-width:650px;
+ width:100%;
+ max-height:85vh;
+ overflow:auto;
+ padding:35px;
+ border-radius:15px;
+}
+
+.close {
+ float:right;
+ cursor:pointer;
+ color:var(--gold);
+ font-size:25px;
+}
+
+footer {
+ background:#090604;
+ padding:60px 7%;
+ text-align:center;
+ border-top:1px solid #65451f;
+}
+
+#festivalCountdown {font-size:25px;color:var(--gold)}
+
+@media(max-width:768px) {
+ .section {padding:80px 5%}
+ .desktop-nav {display:none}
+ .om {font-size:75px}
+ .hero h1 {font-size:38px!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar py-4 px-6">
+ <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+  <a href="#home" class="brand text-lg md:text-xl gold">
+   ॐ SANATAN
+  </a>
+
+  <div class="desktop-nav flex gap-5 items-center">
+   <a href="#home" class="nav-link">HOME</a>
+   <a href="#deities" class="nav-link">DEITIES</a>
+   <a href="#festivals" class="nav-link">FESTIVALS</a>
+   <a href="#panchang" class="nav-link">PANCHANG</a>
+   <a href="#culture" class="nav-link">CULTURE</a>
+   <a href="#rituals" class="nav-link">RITUALS</a>
+   <a href="#temples" class="nav-link">TEMPLES</a>
+   <a href="#scriptures" class="nav-link">SCRIPTURES</a>
+  </div>
+
+  <div class="flex gap-3 items-center">
+   <button onclick="toggleLanguage()" class="gold text-xs">हिंदी / EN</button>
+   <button onclick="toggleMode()" class="gold text-xl" title="Change appearance">◐</button>
+   <button onclick="toggleSearch()" class="gold text-xl" title="Search">⌕</button>
+  </div>
+ </div>
+
+ <div id="searchBox" class="hidden max-w-3xl mx-auto mt-4">
+  <input id="globalSearch" placeholder="Search deities, festivals, temples, scriptures..." oninput="searchContent(this.value)">
+  <div id="searchResults" class="mt-3"></div>
+ </div>
+</nav>
+
+<!-- HERO -->
+
+<header id="home" class="hero">
+ <div class="hero-content">
+
+  <div class="om">ॐ</div>
+
+  <p class="gold tracking-[8px] text-xs md:text-sm mb-5">
+   THE DIVINE HERITAGE OF BHARAT
+  </p>
+
+  <h1 class="text-4xl md:text-7xl font-bold tracking-wider mb-6">
+   SANATAN <span class="gold">DHARMA</span>
+  </h1>
+
+  <p class="text-xl md:text-3xl mb-5">
+   The Eternal Way of Life
+  </p>
+
+  <p class="muted max-w-2xl mx-auto mb-10">
+   Discover the timeless wisdom, divine traditions and
+   spiritual heritage of Bharat.
+  </p>
+
+  <div class="flex justify-center gap-4 flex-wrap">
+   <a href="#deities" class="btn btn-fill">EXPLORE SANATAN</a>
+   <a href="#panchang" class="btn">DISCOVER PANCHANG</a>
+  </div>
+
+  <div class="theme-bar">
+   <button class="theme-btn" onclick="changeTheme('default')">Daily</button>
+   <button class="theme-btn" onclick="changeTheme('diwali')">Diwali</button>
+   <button class="theme-btn" onclick="changeTheme('holi')">Holi</button>
+   <button class="theme-btn" onclick="changeTheme('navratri')">Navratri</button>
+   <button class="theme-btn" onclick="changeTheme('shiv')">Shivaratri</button>
+   <button class="theme-btn" onclick="changeTheme('krishna')">Janmashtami</button>
+   <button class="theme-btn" onclick="changeTheme('ganesh')">Ganesh Chaturthi</button>
+  </div>
+
+ </div>
+</header>
+
+<!-- DAILY WISDOM -->
+
+<section class="section text-center">
+ <div class="max-w-4xl mx-auto glass">
+  <p class="gold tracking-widest text-xs mb-4">DAILY DIVINE WISDOM</p>
+  <h2 class="text-3xl gold mb-5">श्रीमद्भगवद्गीता</h2>
+  <p class="text-xl mb-4">
+   कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।
+  </p>
+  <p class="muted mb-5">
+   You have the right to perform your duties,
+   but not to the fruits of your actions.
+  </p>
+  <p class="gold text-sm">Bhagavad Gita · Chapter 2, Verse 47</p>
+ </div>
+</section>
+
+<!-- DEITIES -->
+
+<section id="deities" class="section">
+ <div class="section-heading">
+  <p class="gold tracking-widest text-xs">THE DIVINE PRESENCE</p>
+  <h2>Gods & Goddesses</h2>
+  <p>Explore the divine forms and their spiritual significance.</p>
+ </div>
+
+ <div id="deityGrid" class="grid-auto"></div>
+</section>
+
+<!-- FESTIVALS -->
+
+<section id="festivals" class="section">
+ <div class="section-heading">
+  <p class="gold tracking-widest text-xs">CELEBRATIONS OF BHARAT</p>
+  <h2>Hindu Festivals</h2>
+  <p>Explore the colours, traditions and sacred celebrations of Sanatan Dharma.</p>
+ </div>
+
+ <div class="max-w-md mx-auto mb-10">
+  <input id="festivalSearch" placeholder="Search festivals..." oninput="filterFestivals(this.value)">
+ </div>
+
+ <div id="festivalGrid" class="grid-auto"></div>
+
+ <div class="glass mt-12 text-center">
+  <h3 class="gold text-2xl mb-4">Festival Countdown</h3>
+  <p class="muted mb-3">Choose a date to start your countdown.</p>
+  <input type="date" id="countDate" class="max-w-xs mx-auto mb-4">
+  <p id="festivalCountdown">Select a festival date</p>
+ </div>
+</section>
+
+<!-- PANCHANG -->
+
+<section id="panchang" class="section">
+ <div class="section-heading">
+  <p class="gold tracking-widest text-xs">COSMIC TIMEKEEPING</p>
+  <h2>Daily Hindu Panchang</h2>
+  <p>Traditional Hindu calendar and astronomical information.</p>
+ </div>
+
+ <div class="glass max-w-5xl mx-auto">
+
+  <div class="text-center mb-10">
+   <div id="liveClock" class="text-4xl gold mb-3">00:00:00</div>
+   <p id="gregorianDate" class="muted"></p>
+  </div>
+
+  <div class="grid-auto text-center mb-10">
+   <div><div class="stat">वार</div><p class="muted">Vara</p><p id="vara">--</p></div>
+   <div><div class="stat">तिथि</div><p class="muted">Tithi</p><p id="tithi">Awaiting API</p></div>
+   <div><div class="stat">नक्षत्र</div><p class="muted">Nakshatra</p><p id="nakshatra">Awaiting API</p></div>
+   <div><div class="stat">पक्ष</div><p class="muted">Paksha</p><p id="paksha">Awaiting API</p></div>
+   <div><div class="stat">मास</div><p class="muted">Masa</p><p id="masa">Awaiting API</p></div>
+   <div><div class="stat">योग</div><p class="muted">Yoga</p><p id="yoga">Awaiting API</p></div>
+   <div><div class="stat">करण</div><p class="muted">Karana</p><p id="karana">Awaiting API</p></div>
+   <div><div class="stat">सूर्योदय</div><p class="muted">Sunrise</p><p id="sunrise">Awaiting API</p></div>
+   <div><div class="stat">सूर्यास्त</div><p class="muted">Sunset</p><p id="sunset">Awaiting API</p></div>
+  </div>
+
+  <div class="border-t border-yellow-800 pt-7">
+   <h3 class="gold text-xl mb-5">Auspicious & Inauspicious Timings</h3>
+   <div class="grid-auto">
+    <p>Rahu Kalam: <span id="rahu" class="gold">Awaiting API</span></p>
+    <p>Yamaganda: <span id="yama" class="gold">Awaiting API</span></p>
+    <p>Gulika Kalam: <span id="gulika" class="gold">Awaiting API</span></p>
+    <p>Abhijit Muhurat: <span id="abhijit" class="gold">Awaiting API</span></p>
+   </div>
+  </div>
+
+  <div class="mt-8">
+   <label class="gold text-sm">Location</label>
+   <div class="flex gap-3 mt-2 flex-wrap">
+    <input id="city" placeholder="Enter city (e.g. Hyderabad)">
+    <button class="btn" onclick="loadPanchang()">UPDATE PANCHANG</button>
+   </div>
+   <p id="panchangStatus" class="muted text-sm mt-4">
+    Live Panchang requires a configured, trusted Panchang API.
+    No astronomical values are fabricated.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- CULTURE -->
+
+<section id="culture" class="section">
+ <div class="section-heading">
+  <p class="gold tracking-widest text-xs">OUR LIVING HERITAGE</p>
+  <h2>Culture & Traditions</h2>
+  <p>Discover the richness of Indian civilisation and traditions.</p>
+ </div>
+
+ <div id="cultureGrid" class="grid-auto"></div>
+</section>
+
+<!-- RITUALS -->
+
+<section id="rituals" class="section">
+ <div class="section-heading">
+  <p class="gold tracking-widest text-xs">PATH OF DEVOTION</p>
+  <h2>Puja & Sacred Rituals</h2>
+  <p>Understand the meaning and traditions behind Hindu worship.</p>
+ </div>
+
+ <div id="ritualGrid" class="grid-auto"></div>
+</section>
+
+<!-- TEMPLES -->
+
+<section id="temples" class="section">
+ <div class="section-heading">
+  <p class="gold tracking-widest text-xs">SACRED LAND OF BHARAT</p>
+  <h2>Temples of India</h2>
+  <p>Explore the architecture, history and spirituality of sacred temples.</p>
+ </div>
+
+ <div id="templeGrid" class="grid-auto"></div>
+
+ <div class="glass text-center mt-12">
+  <h3 class="gold text-2xl mb-4">Explore Sacred India</h3>
+  <p class="muted mb-5">Discover temple locations across India.</p>
+  <a href="https://www.google.com/maps/search/Hindu+temples+India/"
+  target="_blank" rel="noopener" class="btn">
+   EXPLORE TEMPLE MAP
+  </a>
+ </div>
+</section>
+
+<!-- SCRIPTURES -->
+
+<section id="scriptures" class="section">
+ <div class="section-heading">
+  <p class="gold tracking-widest text-xs">ANCIENT KNOWLEDGE</p>
+  <h2>Sacred Scriptures</h2>
+  <p>Explore the timeless teachings of Sanatan Dharma.</p>
+ </div>
+
+ <div id="scriptureGrid" class="grid-auto"></div>
+</section>
+
+<!-- MODAL -->
+
+<div class="detail-modal" id="detailModal" onclick="closeOutside(event)">
+ <div class="modal-content">
+  <span class="close" onclick="closeModal()">×</span>
+  <div id="modalBody"></div>
+ </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+ <div class="om text-5xl mb-5">ॐ</div>
+ <h2 class="gold text-3xl mb-4">SANATAN DHARMA</h2>
+ <p class="muted mb-6">The Eternal Way of Life</p>
+
+ <div class="flex justify-center gap-5 flex-wrap text-sm mb-8">
+  <a href="#home" class="gold">Home</a>
+  <a href="#deities" class="gold">Deities</a>
+  <a href="#festivals" class="gold">Festivals</a>
+  <a href="#panchang" class="gold">Panchang</a>
+  <a href="#scriptures" class="gold">Scriptures</a>
+ </div>
+
+ <p class="muted text-xs">
+  Built with respect for India's spiritual and cultural heritage.
+ </p>
+ <p class="gold text-xs mt-4">॥ सर्वे भवन्तु सुखिनः ॥</p>
+</footer>
+
+<script>
+
+// ========================================
+// 1. DEITY DATABASE
+// ========================================
+
+const deities = [
+ {
+  name:"Lord Shiva",sanskrit:"भगवान शिव",symbol:"🔱",
+  intro:"The supreme consciousness, associated with transformation, meditation and cosmic balance.",
+  significance:"Shiva represents the transformative aspect of the divine and the path of inner awareness.",
+  festivals:"Maha Shivaratri, Shravan",
+  temples:"Kashi Vishwanath, Kedarnath, Somnath"
+ },
+ {
+  name:"Lord Vishnu",sanskrit:"भगवान विष्णु",symbol:"🪷",
+  intro:"The preserver who sustains cosmic order and dharma.",
+  significance:"Known for his avatars, including Rama and Krishna.",
+  festivals:"Vaikuntha Ekadashi, Rama Navami, Janmashtami",
+  temples:"Badrinath, Tirupati"
+ },
+ {
+  name:"Lord Brahma",sanskrit:"ब्रह्मा",symbol:"📿",
+  intro:"The creator in the Hindu Trimurti.",
+  significance:"Associated with creation, knowledge and the cosmic origin.",
+  festivals:"Brahmotsavam and regional observances",
+  temples:"Brahma Temple, Pushkar"
+ },
+ {
+  name:"Lord Ganesha",sanskrit:"श्री गणेश",symbol:"🐘",
+  intro:"The remover of obstacles and the deity invoked before auspicious beginnings.",
+  significance:"Represents wisdom, learning and good beginnings.",
+  festivals:"Ganesh Chaturthi",
+  temples:"Siddhivinayak, Dagdusheth"
+ },
+ {
+  name:"Lord Krishna",sanskrit:"श्री कृष्ण",symbol:"🦚",
+  intro:"An avatar of Vishnu, celebrated for divine love and the teachings of the Bhagavad Gita.",
+  significance:"Represents divine love, wisdom and dharma.",
+  festivals:"Janmashtami, Holi",
+  temples:"Dwarkadhish, Banke Bihari"
+ },
+ {
+  name:"Lord Rama",sanskrit:"श्री राम",symbol:"🏹",
+  intro:"An avatar of Vishnu and an ideal of righteous conduct.",
+  significance:"His life is narrated in the Ramayana.",
+  festivals:"Ram Navami, Diwali",
+  temples:"Ram Mandir, Ayodhya"
+ },
+ {
+  name:"Goddess Durga",sanskrit:"माँ दुर्गा",symbol:"🦁",
+  intro:"The divine mother and embodiment of strength and protection.",
+  significance:"Symbolises the victory of dharma over adharma.",
+  festivals:"Navratri, Durga Puja",
+  temples:"Vaishno Devi, Kamakhya"
+ },
+ {
+  name:"Goddess Lakshmi",sanskrit:"माँ लक्ष्मी",symbol:"🪷",
+  intro:"Goddess of prosperity, abundance and auspiciousness.",
+  significance:"Represents material and spiritual prosperity.",
+  festivals:"Diwali, Varalakshmi Vratam",
+  temples:"Mahalakshmi Temple, Kolhapur"
+ },
+ {
+  name:"Goddess Saraswati",sanskrit:"माँ सरस्वती",symbol:"🦢",
+  intro:"Goddess of knowledge, music, learning and wisdom.",
+  significance:"Associated with education and creative arts.",
+  festivals:"Vasant Panchami",
+  temples:"Saraswati Temple, Basar"
+ },
+ {
+  name:"Lord Hanuman",sanskrit:"श्री हनुमान",symbol:"🚩",
+  intro:"The devoted follower of Lord Rama, celebrated for strength and devotion.",
+  significance:"Represents courage, humility and unwavering bhakti.",
+  festivals:"Hanuman Jayanti",
+  temples:"Hanuman Garhi, Sankat Mochan"
+ },
+ {
+  name:"Goddess Parvati",sanskrit:"माँ पार्वती",symbol:"🌺",
+  intro:"The divine mother and consort of Lord Shiva.",
+  significance:"Represents love, devotion and Shakti.",
+  festivals:"Teej, Navratri",
+  temples:"Meenakshi Temple"
+ },
+ {
+  name:"Lord Kartikeya",sanskrit:"भगवान कार्तिकेय",symbol:"🦚",
+  intro:"The divine commander of the celestial forces.",
+  significance:"Associated with courage, wisdom and discipline.",
+  festivals:"Skanda Shashti, Thaipusam",
+  temples:"Palani Murugan Temple"
+ }
+];
+
+function renderDeities(){
+ document.getElementById("deityGrid").innerHTML=deities.map((d,i)=>`
+ <article class="card">
+  <div class="card-art">${d.symbol}</div>
+  <div class="card-content">
+   <p class="gold text-xs mb-2">${d.sanskrit}</p>
+   <h3 class="text-xl mb-3">${d.name}</h3>
+   <p class="muted text-sm mb-5">${d.intro}</p>
+   <button class="btn" onclick="showDeity(${i})">DISCOVER MORE</button>
+   <button class="gold ml-3" onclick="bookmark('${d.name}')">☆</button>
+  </div>
+ </article>`).join("");
+}
+
+function showDeity(i){
+ const d=deities[i];
+ openModal(`
+ <div class="text-center">
+  <div class="text-7xl mb-5">${d.symbol}</div>
+  <p class="gold">${d.sanskrit}</p>
+  <h2 class="text-3xl gold my-4">${d.name}</h2>
+  <p class="muted">${d.intro}</p>
+ </div>
+ <hr class="my-5 border-yellow-800">
+ <h3 class="gold text-xl mb-2">Significance</h3>
+ <p>${d.significance}</p>
+ <h3 class="gold text-xl mt-5 mb-2">Festivals</h3>
+ <p>${d.festivals}</p>
+ <h3 class="gold text-xl mt-5 mb-2">Famous Temples</h3>
+ <p>${d.temples}</p>
+ `);
+}
+
+// ========================================
+// 2. FESTIVAL DATABASE
+// ========================================
+
+const festivals = [
+ ["Diwali","🪔","Festival of Lights","Celebrates the triumph of light over darkness and is associated with different traditions across India."],
+ ["Holi","🎨","Festival of Colours","Celebrates spring, devotion and the victory of good over evil."],
+ ["Navratri","🔱","Nine Nights of the Divine Mother","A celebration of Goddess Durga and the many forms of Shakti."],
+ ["Dussehra","🏹","Victory of Dharma","Celebrates the victory of righteousness, with regional stories and traditions."],
+ ["Janmashtami","🦚","Birth of Lord Krishna","Celebrates the divine appearance of Krishna."],
+ ["Maha Shivaratri","🔱","The Great Night of Shiva","A night dedicated to Lord Shiva, worship and spiritual reflection."],
+ ["Ganesh Chaturthi","🐘","Festival of Ganesha","Celebrates Lord Ganesha with prayers and community traditions."],
+ ["Ram Navami","🏹","Birth of Lord Rama","Celebrates the life and ideals of Lord Rama."],
+ ["Makar Sankranti","☀️","Solar Transition","Celebrates the Sun's transition into Makara and harvest traditions."],
+ ["Raksha Bandhan","🪢","Bond of Protection","Celebrates affection and bonds between siblings."],
+ ["Guru Purnima","📿","Honouring Teachers","A day to honour gurus and spiritual teachers."],
+ ["Onam","🌼","Kerala Harvest Festival","Celebrates King Mahabali and Kerala's cultural heritage."],
+ ["Pongal","🌾","Harvest Celebration","A Tamil harvest festival expressing gratitude to nature and the Sun."],
+ ["Chhath Puja","☀️","Worship of the Sun","Honours Surya and Chhathi Maiya."],
+ ["Akshaya Tritiya","✨","Auspicious Day","Associated with prosperity, charity and new beginnings."],
+ ["Kartik Purnima","🪔","Sacred Full Moon","An important full-moon observance with regional traditions."]
+];
+
+function renderFestivals(list=festivals){
+ document.getElementById("festivalGrid").innerHTML=list.map((f,i)=>`
+ <article class="card">
+  <div class="card-art">${f[1]}</div>
+  <div class="card-content">
+   <h3 class="gold text-xl mb-2">${f[0]}</h3>
+   <p class="text-xs gold mb-3">${f[2]}</p>
+   <p class="muted text-sm mb-5">${f[3]}</p>
+   <button class="btn" onclick="showFestival('${f[0]}')">EXPLORE FESTIVAL</button>
+   <button class="gold ml-3" onclick="changeFestivalTheme('${f[0]}')">✦ Theme</button>
+  </div>
+ </article>`).join("");
+}
+
+function filterFestivals(value){
+ renderFestivals(festivals.filter(f=>f[0].toLowerCase().includes(value.toLowerCase())));
+}
+
+function showFestival(name){
+ const f=festivals.find(x=>x[0]===name);
+ openModal(`
+ <div class="text-center">
+ <div class="text-7xl mb-5">${f[1]}</div>
+ <h2 class="gold text-3xl mb-4">${f[0]}</h2>
+ <p class="gold">${f[2]}</p>
+ </div>
+ <p class="muted mt-6">${f[3]}</p>
+ <hr class="my-5 border-yellow-800">
+ <h3 class="gold text-xl mb-3">Festival Traditions</h3>
+ <p>Families and communities observe this festival through prayers, traditional foods, gatherings, regional customs and acts of devotion.</p>
+ <p class="muted mt-4 text-sm">Exact date and Tithi depend on the location, regional calendar and Panchang.</p>
+ `);
+}
+
+// ========================================
+// 3. CULTURE DATABASE
+// ========================================
+
+const culture = [
+ ["🧘","Yoga & Meditation","A traditional discipline connecting body, mind and awareness through practices described in Indian philosophical traditions."],
+ ["🌿","Ayurveda","A traditional Indian system of knowledge concerning health, daily routines and wellbeing."],
+ ["📿","Sanskrit","An ancient classical language of India and the language of many foundational Hindu texts."],
+ ["💍","Marriage Traditions","Hindu vivaha includes sacred vows and regional ceremonies symbolising partnership and responsibilities."],
+ ["👶","Namkaran","A traditional naming ceremony for a newborn child."],
+ ["🍚","Annaprashan","A traditional ceremony marking a child's first intake of solid food."],
+ ["🔥","Upanayana","A traditional initiation ceremony in certain Hindu communities."],
+ ["🏠","Griha Pravesh","A house-entry ceremony performed when entering a new home."],
+ ["🎵","Indian Classical Music","A rich musical heritage including Hindustani and Carnatic traditions."],
+ ["💃","Classical Dance","Forms include Bharatanatyam, Kathak, Kuchipudi, Odissi and Kathakali."],
+ ["🏛️","Temple Architecture","Sacred architectural traditions including Nagara, Dravida and Vesara styles."],
+ ["🌸","Rangoli & Kolam","Decorative patterns made at entrances using colours, powders and traditional materials."]
+];
+
+document.getElementById("cultureGrid").innerHTML=culture.map(c=>`
+ <article class="card card-content">
+  <div class="text-5xl mb-5">${c[0]}</div>
+  <h3 class="gold text-xl mb-3">${c[1]}</h3>
+  <p class="muted text-sm">${c[2]}</p>
+ </article>`).join("");
+
+// ========================================
+// 4. PUJA & RITUAL DATABASE
+// ========================================
+
+const rituals = [
+ ["Daily Puja","🙏","A daily act of devotion involving prayer, offerings and contemplation."],
+ ["Aarti","🪔","A devotional offering of light accompanied by prayers and songs."],
+ ["Abhishekam","💧","A ceremonial offering of sacred substances to a deity's murti."],
+ ["Rudrabhishekam","🔱","A form of Shiva worship associated with the chanting of Sri Rudram."],
+ ["Satyanarayan Puja","📿","A devotional observance dedicated to Lord Vishnu in his Satyanarayana form."],
+ ["Lakshmi Puja","🪷","Worship of Goddess Lakshmi for auspiciousness and prosperity."],
+ ["Ganesh Puja","🐘","Worship of Lord Ganesha before auspicious beginnings."],
+ ["Navagraha Puja","☀️","A traditional worship observance dedicated to the nine grahas."],
+ ["Tulsi Puja","🌿","Worship of the sacred Tulsi plant in many Hindu households."],
+ ["Deepa Puja","🪔","A devotional practice honouring the sacred lamp."]
+];
+
+document.getElementById("ritualGrid").innerHTML=rituals.map((r,i)=>`
+ <article class="card card-content">
+  <div class="text-5xl mb-4">${r[1]}</div>
+  <h3 class="gold text-xl mb-3">${r[0]}</h3>
+  <p class="muted text-sm mb-5">${r[2]}</p>
+  <button class="btn" onclick="showRitual(${i})">LEARN RITUAL</button>
+ </article>`).join("");
+
+function showRitual(i){
+ const r=rituals[i];
+ openModal(`
+ <h2 class="gold text-3xl mb-5">${r[1]} ${r[0]}</h2>
+ <p class="muted">${r[2]}</p>
+ <hr class="my-5 border-yellow-800">
+ <h3 class="gold text-xl mb-2">Meaning</h3>
+ <p>${r[2]}</p>
+ <h3 class="gold text-xl mt-5 mb-2">Common Samagri</h3>
+ <p>Depending on the tradition: flowers, water, a diya, incense, fruits and appropriate offerings.</p>
+ <h3 class="gold text-xl mt-5 mb-2">General Preparation</h3>
+ <p>Prepare a clean worship space, arrange the offerings and follow the customary practices of your family or tradition.</p>
+ <h3 class="gold text-xl mt-5 mb-2">Procedure</h3>
+ <p>Begin with prayer, make the traditional offerings, recite the appropriate prayers and conclude with a devotional offering.</p>
+ <h3 class="gold text-xl mt-5 mb-2">Mantra</h3>
+ <p class="text-xl gold">ॐ शान्तिः शान्तिः शान्तिः॥</p>
+ <p class="muted mt-2">Om Shantih Shantih Shantih — May there be peace.</p>
+ <p class="muted mt-5 text-sm">Specific procedures and mantras vary across families, regions and Hindu traditions. Consult an appropriate traditional source for detailed ritual instructions.</p>
+ `);
+}
+
+// ========================================
+// 5. TEMPLE DATABASE
+// ========================================
+
+const temples = [
+ ["Kashi Vishwanath","🔱","Varanasi, Uttar Pradesh","Dedicated to Lord Shiva, an important centre of Shaiva worship."],
+ ["Somnath Temple","🛕","Prabhas Patan, Gujarat","A renowned Jyotirlinga temple with a long history of reconstruction."],
+ ["Kedarnath","🏔️","Uttarakhand","A Himalayan Shiva temple and part of the Char Dham pilgrimage."],
+ ["Badrinath","🏔️","Uttarakhand","A sacred Vishnu temple in the Himalayan region."],
+ ["Tirupati Balaji","🪷","Tirumala, Andhra Pradesh","A famous temple dedicated to Lord Venkateswara."],
+ ["Jagannath Puri","🚩","Puri, Odisha","Dedicated to Lord Jagannath and known for its Rath Yatra."],
+ ["Meenakshi Amman","🌺","Madurai, Tamil Nadu","Known for its magnificent Dravidian temple architecture."],
+ ["Brihadeeswarar","🏛️","Thanjavur, Tamil Nadu","A celebrated Chola-era temple dedicated to Lord Shiva."],
+ ["Ram Mandir","🏹","Ayodhya, Uttar Pradesh","A major temple dedicated to Lord Rama."],
+ ["Sabarimala","🛕","Pathanamthitta, Kerala","A prominent pilgrimage destination dedicated to Lord Ayyappa."]
+];
+
+document.getElementById("templeGrid").innerHTML=temples.map((t,i)=>`
+ <article class="card card-content">
+  <div class="text-5xl mb-4">${t[1]}</div>
+  <h3 class="gold text-xl mb-2">${t[0]}</h3>
+  <p class="muted text-xs mb-4">${t[2]}</p>
+  <p class="text-sm mb-5">${t[3]}</p>
+  <a class="btn" target="_blank" rel="noopener"
+  href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t[0]+' India')}">VIEW LOCATION</a>
+ </article>`).join("");
+
+// ========================================
+// 6. SCRIPTURE DATABASE
+// ========================================
+
+const scriptures = [
+ ["📖","Bhagavad Gita","A philosophical dialogue between Krishna and Arjuna concerning dharma, karma, bhakti and jnana."],
+ ["🏹","Ramayana","The epic traditionally attributed to Maharishi Valmiki, narrating the story of Rama."],
+ ["⚔️","Mahabharata","The great Sanskrit epic exploring dharma, family, duty and the Kurukshetra conflict."],
+ ["📜","Rigveda","One of the four Vedas, containing ancient hymns."],
+ ["📜","Yajurveda","A Veda containing formulas and material associated with ritual practices."],
+ ["📜","Samaveda","A Veda especially associated with musical chanting."],
+ ["📜","Atharvaveda","A Veda containing hymns, prayers and traditional knowledge."],
+ ["🕉️","Upanishads","Philosophical texts exploring Brahman, Atman and ultimate reality."],
+ ["🌺","Bhagavata Purana","A Purana especially known for its devotional narratives of Vishnu and Krishna."],
+ ["🧘","Yoga Sutras","The classical work attributed to Patanjali on the philosophy and practice of yoga."]
+];
+
+document.getElementById("scriptureGrid").innerHTML=scriptures.map((s,i)=>`
+ <article class="card card-content">
+  <div class="text-5xl mb-4">${s[0]}</div>
+  <h3 class="gold text-xl mb-3">${s[1]}</h3>
+  <p class="muted text-sm mb-5">${s[2]}</p>
+  <button class="btn" onclick="showScripture(${i})">EXPLORE TEXT</button>
+ </article>`).join("");
+
+function showScripture(i){
+ const s=scriptures[i];
+ openModal(`
+ <div class="text-center">
+ <div class="text-6xl mb-5">${s[0]}</div>
+ <h2 class="gold text-3xl mb-5">${s[1]}</h2>
+ </div>
+ <p class="muted">${s[2]}</p>
+ <hr class="my-5 border-yellow-800">
+ <h3 class="gold text-xl mb-3">Explore the Knowledge</h3>
+ <p>Discover the original Sanskrit text, traditional commentaries, historical context and philosophical teachings.</p>
+ <p class="muted mt-5 text-sm">Use reliable editions and authorised translations. Modern copyrighted translations should not be reproduced without permission.</p>
+ `);
+}
+
+// ========================================
+// 7. THEME SYSTEM
+// ========================================
+
+const themes={
+ default:["#100b08","#e87519","#d9a441"],
+ diwali:["#160900","#ff8c00","#ffd45b"],
+ holi:["#220b27","#ed46aa","#fbd33e"],
+ navratri:["#300908","#e53b1c","#ffbd40"],
+ shiv:["#080e23","#6655cf","#8bceff"],
+ krishna:["#071b35","#1578bb","#f1cb68"],
+ ganesh:["#301006","#e55a14","#ffc15a"]
+};
+
+function changeTheme(name){
+ const t=themes[name]||themes.default;
+ document.documentElement.style.setProperty("--dark",t[0]);
+ document.documentElement.style.setProperty("--saffron",t[1]);
+ document.documentElement.style.setProperty("--gold",t[2]);
+ document.body.style.background=t[0];
+ localStorage.setItem("sanatanTheme",name);
+}
+
+function changeFestivalTheme(name){
+ const map={
+  "Diwali":"diwali","Holi":"holi","Navratri":"navratri",
+  "Dussehra":"navratri","Janmashtami":"krishna",
+  "Maha Shivaratri":"shiv","Ganesh Chaturthi":"ganesh",
+  "Ram Navami":"default"
+ };
+ changeTheme(map[name]||"default");
+}
+
+function toggleMode(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("sanatanLight",document.body.classList.contains("light"));
+}
+
+function toggleLanguage(){
+ const hindi=document.documentElement.lang!=="hi";
+ document.documentElement.lang=hindi?"hi":"en";
+ alert(hindi?
+ "हिंदी मोड चुना गया है। कुछ सामग्री अभी अंग्रेज़ी में उपलब्ध है।":
+ "English mode selected.");
+}
+
+// ========================================
+// 8. SEARCH
+// ========================================
+
+function toggleSearch(){
+ document.getElementById("searchBox").classList.toggle("hidden");
+}
+
+function searchContent(value){
+ const results=document.getElementById("searchResults");
+ if(!value.trim()){results.innerHTML="";return;}
+
+ const all=[
+  ...deities.map(x=>({name:x.name,type:"Deity",link:"#deities"})),
+  ...festivals.map(x=>({name:x[0],type:"Festival",link:"#festivals"})),
+  ...temples.map(x=>({name:x[0],type:"Temple",link:"#temples"})),
+  ...scriptures.map(x=>({name:x[1],type:"Scripture",link:"#scriptures"})),
+  ...culture.map(x=>({name:x[1],type:"Culture",link:"#culture"})),
+  ...rituals.map(x=>({name:x[0],type:"Ritual",link:"#rituals"}))
+ ];
+
+ const found=all.filter(x=>x.name.toLowerCase().includes(value.toLowerCase()));
+
+ results.innerHTML=found.length?
+ found.map(x=>`
+ <a href="${x.link}" onclick="document.getElementById('searchBox').classList.add('hidden')"
+ class="block p-3 border-b border-yellow-900 hover:text-yellow-400">
+ ${x.name} <span class="muted text-xs">· ${x.type}</span>
+ </a>`).join(""):"<p class='muted p-3'>No results found.</p>";
+}
+
+// ========================================
+// 9. BOOKMARK SYSTEM
+// ========================================
+
+function bookmark(name){
+ let saved=JSON.parse(localStorage.getItem("sanatanBookmarks")||"[]");
+ if(saved.includes(name)){
+  saved=saved.filter(x=>x!==name);
+  alert("Bookmark removed.");
+ }else{
+  saved.push(name);
+  alert("Added to bookmarks.");
+ }
+ localStorage.setItem("sanatanBookmarks",JSON.stringify(saved));
+}
+
+// ========================================
+// 10. PANCHANG API INTEGRATION
+// ========================================
+
+// Configure a secure backend endpoint that returns:
+// {
+//   vara, tithi, nakshatra, paksha, masa, yoga, karana,
+//   sunrise, sunset, rahuKalam, yamaganda,
+//   gulikaKalam, abhijitMuhurat
+// }
+//
+// Do not place a private API key in browser JavaScript.
+
+const PANCHANG_API_URL = ""; // Add your trusted backend URL here.
+
+async function loadPanchang(){
+ const city=document.getElementById("city").value.trim();
+ const status=document.getElementById("panchangStatus");
+
+ if(!PANCHANG_API_URL){
+  status.innerText=
+   "Panchang API is not configured. Connect a trusted location-aware Panchang service through your backend to display verified astronomical information.";
+  return;
+ }
+
+ if(!city){
+  status.innerText="Please enter a location.";
+  return;
+ }
+
+ status.innerText="Loading Panchang...";
+
+ try{
+  const response=await fetch(PANCHANG_API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    city,
+    date:new Date().toISOString().slice(0,10)
+   })
+  });
+
+  if(!response.ok) throw new Error("API request failed");
+
+  const data=await response.json();
+
+  const fields={
+   vara:"vara",tithi:"tithi",nakshatra:"nakshatra",
+   paksha:"paksha",masa:"masa",yoga:"yoga",
+   karana:"karana",sunrise:"sunrise",sunset:"sunset",
+   rahu:"rahuKalam",yama:"yamaganda",
+   gulika:"gulikaKalam",abhijit:"abhijitMuhurat"
+  };
+
+  Object.entries(fields).forEach(([id,key])=>{
+   document.getElementById(id).textContent=data[key]??"Unavailable";
+  });
+
+  status.innerText="Panchang data received for "+city+
+   ". Verify observance conventions with your regional Panchang.";
+
+ }catch(error){
+  status.innerText="Unable to retrieve Panchang. Please check the backend connection.";
+ }
+}
+
+// ========================================
+// 11. LIVE CLOCK
+// ========================================
+
+function updateClock(){
+ const now=new Date();
+ document.getElementById("liveClock").textContent=
+ now.toLocaleTimeString("en-IN");
+ document.getElementById("gregorianDate").textContent=
+ now.toLocaleDateString("en-IN",{
+  weekday:"long",year:"numeric",month:"long",day:"numeric"
+ });
+ document.getElementById("vara").textContent=
+ now.toLocaleDateString("en-IN",{weekday:"long"});
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+// ========================================
+// 12. FESTIVAL COUNTDOWN
+// ========================================
+
+document.getElementById("countDate").addEventListener("change",function(){
+ const target=new Date(this.value+"T00:00:00");
+ const output=document.getElementById("festivalCountdown");
+
+ if(isNaN(target.getTime())){
+  output.textContent="Select a valid date";
+  return;
+ }
+
+ function calculate(){
+  const diff=target-new Date();
+  if(diff<0){
+   output.textContent="Selected date has passed.";
+   return;
+  }
+
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor(diff%86400000/3600000);
+  const mins=Math.floor(diff%3600000/60000);
+  const secs=Math.floor(diff%60000/1000);
+
+  output.textContent=
+   `${days} Days · ${hours} Hours · ${mins} Minutes · ${secs} Seconds`;
+ }
+
+ calculate();
+ const timer=setInterval(()=>{
+  if(target-new Date()<0){
+   clearInterval(timer);
+   output.textContent="Selected date has passed.";
+  }else calculate();
+ },1000);
+});
+
+// ========================================
+// 13. MODAL
+// ========================================
+
+function openModal(content){
+ document.getElementById("modalBody").innerHTML=content;
+ document.getElementById("detailModal").style.display="flex";
+ document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+ document.getElementById("detailModal").style.display="none";
+ document.body.style.overflow="auto";
+}
+
+function closeOutside(event){
+ if(event.target.id==="detailModal")closeModal();
+}
+
+// ========================================
+// 14. PARTICLE EFFECT
+// ========================================
+
+function createParticles(){
+ for(let i=0;i<35;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(5+Math.random()*9)+"s";
+  p.style.animationDelay=Math.random()*8+"s";
+  p.style.opacity=Math.random();
+  document.body.appendChild(p);
+ }
+}
+
+// ========================================
+// 15. GSAP ANIMATIONS
+// ========================================
+
+if(window.gsap){
+ gsap.registerPlugin(ScrollTrigger);
+
+ gsap.from(".hero-content",{
+  opacity:0,y:50,duration:1.5,ease:"power3.out"
+ });
+
+ gsap.utils.toArray(".section-heading").forEach(el=>{
+  gsap.from(el,{
+   scrollTrigger:{trigger:el,start:"top 85%"},
+   opacity:0,y:35,duration:1
+  });
+ });
+}
+
+// ========================================
+// 16. INITIALIZATION
+// ========================================
+
+renderDeities();
+renderFestivals();
+createParticles();
+
+if(localStorage.getItem("sanatanTheme")){
+ changeTheme(localStorage.getItem("sanatanTheme"));
+}
+
+if(localStorage.getItem("sanatanLight")==="true"){
+ document.body.classList.add("light");
+}
+
+</script>
+
+</body>
+</html>
